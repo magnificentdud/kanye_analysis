@@ -1,0 +1,8 @@
+[
+  { "date": "2009-09-13", "label": "VMAs / Taylor Swift", "type": "performance" },
+  { "date": "2016-11-17", "label": "Saint Pablo Tour ends abruptly", "type": "performance" },
+  { "date": "2018-05-01", "label": "TMZ slavery comments", "type": "media" },
+  { "date": "2020-07-04", "label": "Presidential announcement tweet", "type": "tweet" },
+  { "date": "2022-10-03", "label": "Anti-Semitic tweets", "type": "tweet" },
+  { "date": "2024-02-09", "label": "Vultures release week", "type": "other" }
+]

@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Artist {
+  id        String  @id @default(cuid())
+  spotifyId String  @unique
+  name      String
+  albums    Album[]
+}
+
+model Album {
+  id          String  @id @default(cuid())
+  spotifyId   String  @unique
+  name        String
+  releaseDate String
+  albumType   String
+  artistId    String
+  artist      Artist  @relation(fields: [artistId], references: [id])
+  tracks      Track[]
+
+  @@index([artistId])
+}
+
+model Track {
+  id          String               @id @default(cuid())
+  spotifyId   String               @unique
+  name        String
+  trackNumber Int
+  albumId     String
+  album       Album                @relation(fields: [albumId], references: [id])
+  snapshots   PopularitySnapshot[]
+
+  @@index([albumId])
+}
+
+model PopularitySnapshot {
+  id         String @id @default(cuid())
+  trackId    String
+  popularity Int
+  date       String
+  track      Track  @relation(fields: [trackId], references: [id])
+
+  @@unique([trackId, date])
+  @@index([date])
+}
+
+model SpotifyAuth {
+  id           String   @id @default("default")
+  accessToken  String
+  refreshToken String
+  expiresAt    DateTime
+  updatedAt    DateTime @updatedAt
+}
